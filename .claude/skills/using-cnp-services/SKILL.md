@@ -39,10 +39,14 @@ code does with it, and where it is switched on or off.
 - Secrets live in Vault under the app's path. The platform turns every key into
   an environment variable of both pods, read when a pod starts. A new or
   changed value reaches the app at the next rollout.
-- To add a secret, the user enters the value in the CMP (app › Config tab).
-  From an agent, call the `cnp` tool `request_secret`, which gives the user the
-  link. Never ask for the value in the conversation, and never write it to a
-  file or a commit.
+- To add a secret, declare the key name under `secrets.keys` in
+  `deploy/values-backend.yaml` (or in `deploy/env/staging/backend.yaml` for a
+  key only staging needs; that file's list replaces the base one). The user
+  then sets the value in the CMP: app › Settings › Secrets, pick Prod or
+  Staging, Set (Replace for an existing key); only project admins can. From an
+  agent, call the `cnp` tool `request_secret` (with `environment: staging` for
+  staging), which gives the user the link. Never ask for the value in the
+  conversation, and never write it to a file or a commit.
 - Name keys in UPPER_SNAKE_CASE, then declare a field in `Settings`:
   `stripe_key: str = ""` reads `STRIPE_KEY`. The keys `username`, `password`
   (database) and `client-secret` (SSO) are the platform's own; leave them alone.
