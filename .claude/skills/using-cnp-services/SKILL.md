@@ -19,7 +19,7 @@ code does with it, and where it is switched on or off.
 - The backend receives `DB_TYPE=postgres`, `DB_HOST`, `DB_PORT`, `DB_NAME`,
   `DB_USER` and `DB_PASSWORD`. `Settings.database_url` builds the URL from
   them, so no code change is needed.
-- Locally the backend uses SQLite (`backend/app.db`). For PostgreSQL, run
+- Locally the backend uses SQLite (`backend/app.db`, created on first start). For PostgreSQL, run
   `docker compose --profile postgres up` with `DB_TYPE=postgres` in `.env`.
 - Schema changes are Alembic revisions only; see `.claude/rules/migrations.md`.
 - Projects on AWS or GCP keep the database on the node's local disk (storage
