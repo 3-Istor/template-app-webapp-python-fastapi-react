@@ -140,7 +140,6 @@ def configure_tracing() -> TelemetryConfig:
     from opentelemetry.instrumentation.psycopg import PsycopgInstrumentor
     from opentelemetry.sdk.resources import SERVICE_NAME, SERVICE_VERSION, Resource
     from opentelemetry.sdk.trace import TracerProvider
-    from opentelemetry.sdk.trace.sampling import ParentBased, TraceIdRatioBased
 
     # Only the service identity: the collector derives the pod, namespace and
     # project from the connection and drops any k8s.* or project attribute a
@@ -151,10 +150,8 @@ def configure_tracing() -> TelemetryConfig:
             SERVICE_VERSION: os.getenv("APP_VERSION", "dev"),
         }
     )
-    sampler = None
-    if "OTEL_TRACES_SAMPLER" not in os.environ:
-        sampler = ParentBased(TraceIdRatioBased(float(os.getenv("OTEL_TRACES_SAMPLER_ARG", "1.0"))))
-    provider = TracerProvider(resource=resource, sampler=sampler)
+    # Sampler from OTEL_TRACES_SAMPLER(_ARG), set by the chart; unset = every trace.
+    provider = TracerProvider(resource=resource)
 
     if os.getenv("OTEL_TRACES_EXPORTER", "otlp") != "none":
         from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
